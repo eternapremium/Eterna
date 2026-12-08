@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETERNA | Timeless style. Eternal impression.</title>
+<meta name="description" content="ETERNA: premium watches, shoes, clothing, bags and accessories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F5F2EC;--espresso:#261914;--charcoal:#171717;--beige:#D9D0C4;--white:#fff;--gold:#B8975A;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--charcoal);font:15px/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
+h2{font-size:clamp(34px,5vw,56px)}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--charcoal);color:var(--ivory);font-size:14px;transition:background .2s}
+.btn:hover{background:var(--espresso)}
+.btn.ghost{background:none;border:1px solid var(--charcoal);color:var(--charcoal)}
+.btn.ghost:hover{background:var(--charcoal);color:var(--ivory)}
+.btn.gold{background:var(--gold);color:var(--charcoal)}
+
+.announce{background:var(--espresso);color:var(--beige);text-align:center;font-size:13px;padding:9px 12px}
+header{position:sticky;top:0;z-index:30;background:rgba(245,242,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--beige)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:14px}
+.nav ul a:hover{color:var(--gold)}
+.logo{font-family:var(--serif);font-size:30px;letter-spacing:.32em;font-weight:500;margin-right:-.32em}
+.icons{display:flex;gap:14px;align-items:center}
+.icons button{position:relative;width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+.icons button:hover{background:var(--beige)}
+.icons svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+.badge{position:absolute;top:0;right:-2px;background:var(--gold);color:var(--charcoal);font-size:10px;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center}
+.burger{display:none}
+@media(max-width:900px){.nav ul{display:none}.burger{display:grid}.nav.open ul{display:flex;position:absolute;top:68px;left:0;right:0;background:var(--ivory);flex-direction:column;padding:20px 24px;border-bottom:1px solid var(--beige)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:48px 0 0;min-height:640px}
+.hero .big{font-family:var(--serif);font-weight:500;font-size:clamp(110px,24vw,340px);letter-spacing:.04em;line-height:.85;text-align:center;color:var(--charcoal);white-space:nowrap}
+.hero-figure{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:min(36vw,360px);aspect-ratio:3/4.4;background:linear-gradient(160deg,#6b5646,var(--espresso) 70%);border-radius:200px 200px 16px 16px;display:grid;place-items:end center;padding:20px;color:var(--beige);font-size:12px;text-align:center;box-shadow:0 40px 60px -30px rgba(38,25,20,.6)}
+.hero-copy{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:56px;padding-bottom:56px}
+.hero-copy h1{font-size:clamp(30px,4vw,48px);max-width:14em}
+.hero-copy p{max-width:30em;margin-top:12px;color:#5a4d44}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* categories */
+.cats{background:var(--charcoal);border-radius:24px;padding:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px}
+.cat{display:flex;gap:14px;align-items:center;padding:10px;border-radius:14px;color:var(--ivory);transition:background .2s}
+.cat:hover{background:#262626}
+.cat i{flex:none;width:64px;height:76px;border-radius:12px;border:1px solid #444}
+.cat b{font-family:var(--serif);font-size:22px;font-weight:500;display:block}
+.cat span{font-size:12px;color:var(--gold)}
+@media(max-width:1000px){.cats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cats{grid-template-columns:1fr}}
+
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--beige);border-bottom:1px solid var(--beige);font-size:13px}
+.trust b{display:block;font-weight:500;font-size:14px}
+@media(max-width:700px){.trust{grid-template-columns:1fr 1fr}}
+
+/* products */
+.sec{padding:84px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{padding:9px 18px;border-radius:999px;border:1px solid var(--beige);font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--charcoal);color:var(--ivory);border-color:var(--charcoal)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--ivory);border-radius:20px;padding:12px;display:flex;flex-direction:column}
+.dark .card{background:var(--ivory)}
+.pimg{position:relative;aspect-ratio:4/5;border-radius:14px;display:grid;place-items:center;color:rgba(23,23,23,.45);font-size:12px;overflow:hidden}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;background:var(--ivory);font-size:11px;padding:3px 10px;border-radius:999px}
+.wish{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(245,242,236,.9);display:grid;place-items:center}
+.wish svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.wish[aria-pressed=true] svg{fill:var(--gold);stroke:var(--gold)}
+.card h3{font-size:24px;margin:14px 4px 0}
+.price{margin:2px 4px 12px;font-size:14px}
+.price s{color:#8a7d72;margin-left:8px}
+.add{margin-top:auto;border:1px solid var(--charcoal);border-radius:999px;padding:10px;font-size:13px;transition:.2s}
+.add:hover{background:var(--charcoal);color:var(--ivory)}
+
+.dark{background:var(--espresso);color:var(--ivory)}
+.dark .head .tabs button{border-color:#4a3a32}
+.dark .tabs button[aria-pressed=true]{background:var(--ivory);color:var(--espresso)}
+.dark .card{color:var(--charcoal)}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center}
+.story p{max-width:32em;margin:20px 0 28px;color:#5a4d44}
+.collage{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:520px}
+.collage div{border-radius:14px;display:grid;place-items:center;font-size:12px;color:rgba(23,23,23,.45)}
+.collage div:first-child{grid-row:1/3}
+.stats{display:flex;gap:40px;margin-top:40px;flex-wrap:wrap}
+.stats b{font-family:var(--serif);font-size:34px;font-weight:500;display:block}
+@media(max-width:850px){.story{grid-template-columns:1fr}.collage{height:380px}}
+
+/* promo */
+.promo{border-radius:28px;background:linear-gradient(120deg,var(--charcoal),var(--espresso));color:var(--ivory);padding:72px 48px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.promo h2{max-width:11em}
+.promo p{margin-top:12px;color:var(--beige)}
+.promo code{color:var(--gold);border:1px dashed var(--gold);padding:2px 10px;border-radius:6px}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{border:1px solid var(--beige);border-radius:20px;padding:28px}
+.rev .st{color:var(--gold);letter-spacing:2px}
+.rev p{font-family:var(--serif);font-size:23px;line-height:1.3;margin:12px 0 18px}
+.rev span{font-size:13px;color:#6b5d53}
+@media(max-width:850px){.reviews{grid-template-columns:1fr}}
+
+/* newsletter + footer */
+.news{background:var(--beige);text-align:center;padding:84px 24px}
+.news form{display:flex;gap:10px;max-width:480px;margin:28px auto 0;flex-wrap:wrap;justify-content:center}
+.news input{flex:1 1 240px;padding:14px 22px;border-radius:999px;border:1px solid #b9ad9d;background:var(--white);font:inherit}
+.msg{margin-top:14px;font-size:14px;min-height:22px}
+footer{background:var(--charcoal);color:var(--beige);padding:64px 0 28px}
+.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:var(--gold);font-weight:500;font-size:14px;margin-bottom:12px}
+footer li{list-style:none;margin:6px 0;font-size:14px}
+footer li a:hover{color:var(--gold)}
+.copy{border-top:1px solid #333;margin-top:44px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:800px){.fcols{grid-template-columns:1fr 1fr}}
+
+/* drawer */
+.shade{position:fixed;inset:0;background:rgba(23,23,23,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--ivory);z-index:41;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+body.cart-open .shade{opacity:1;pointer-events:auto}
+body.cart-open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--beige)}
+.dh h3{font-size:28px}
+.items{flex:1;overflow:auto;padding:8px 24px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--beige);align-items:center}
+.item i{width:64px;height:80px;border-radius:10px}
+.item small{color:#6b5d53}
+.qty{display:inline-flex;align-items:center;gap:10px;margin-top:6px;border:1px solid var(--beige);border-radius:999px;padding:0 6px}
+.qty button{width:26px;height:26px}
+.empty{text-align:center;padding:60px 10px;color:#6b5d53}
+.empty h4{font-family:var(--serif);font-size:28px;color:var(--charcoal);font-weight:500}
+.df{padding:20px 24px;border-top:1px solid var(--beige)}
+.df .row{display:flex;justify-content:space-between;margin:4px 0;font-size:14px}
+.df .tot{font-size:17px;font-weight:500;margin-top:8px}
+.df .btn{width:100%;margin-top:14px;text-align:center}
+.df .note{font-size:12px;color:#6b5d53;margin-top:10px;min-height:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hero-figure{place-items:center;padding:0}
+.hero-figure svg{width:72%;height:auto}
+.bgart{position:absolute;opacity:.11;pointer-events:none}
+.bgart svg{width:100%;height:auto}
+.bgart.l{left:-3%;bottom:70px;width:min(36vw,440px);transform:rotate(-6deg)}
+.bgart.r{right:-1%;top:90px;width:min(18vw,230px);transform:rotate(12deg)}
+.dark{position:relative;overflow:hidden}
+.dark .wrap{position:relative}
+.bgart.d{right:-4%;top:40px;width:min(40vw,520px);opacity:.07;transform:rotate(-8deg)}
+.pimg svg{width:62%;height:auto;max-height:86%}
+.pimg svg.shoe{width:84%}
+.add:disabled{opacity:.5;cursor:not-allowed}
+.adm{position:fixed;inset:0;z-index:60;background:rgba(23,23,23,.6);display:grid;place-items:center;padding:16px;overflow:auto}
+.adm[hidden]{display:none}
+.admbox{background:var(--ivory);border-radius:20px;width:min(760px,100%);max-height:92vh;overflow:auto}
+#admBody,#coBody{padding:20px 24px 28px}
+.af{display:grid;gap:12px}
+.af input,.af select,.af textarea{padding:12px 14px;border:1px solid #b9ad9d;border-radius:12px;font:inherit;background:#fff;width:100%}
+.af label{font-size:13px;display:grid;gap:4px}
+.af h4{font-family:var(--serif);font-size:26px;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.err{color:#a32;font-size:13px;min-height:18px}
+.prow{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--beige);font-size:14px}
+.prow i{width:48px;height:60px;border-radius:8px;background-size:cover;background-position:center}
+.acts{display:flex;gap:12px;font-size:13px}
+.acts button{text-decoration:underline}
+.warn{background:#efe6d3;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:14px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs img{width:48px;height:60px;object-fit:cover;border-radius:6px}
+#qr{display:grid;place-items:center;padding:12px;background:#fff;border-radius:12px;width:fit-content;margin:4px auto}
+.af a.btn,.af button.btn{text-align:center}
+</style>
+</head>
+<body>
+
+<div class="announce">Free shipping across India on orders above ₹4,999. New season collection is live.</div>
+
+<header>
+ <div class="wrap nav" id="nav">
+  <button class="burger icons" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <ul>
+   <li><a href="#shop">Men</a></li><li><a href="#shop">Women</a></li><li><a href="#categories">Watches</a></li>
+   <li><a href="#categories">Shoes</a></li><li><a href="#categories">Clothing</a></li><li><a href="#categories">Accessories</a></li><li><a href="#shop">New Arrivals</a></li>
+  </ul>
+  <a class="logo" href="#top" aria-label="ETERNA home">ETERNA</a>
+  <div class="icons">
+   <button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+   <button aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></button>
+   <button aria-label="Wishlist" onclick="location.hash='shop'"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span class="badge" id="wcount">0</span></button>
+   <button aria-label="Open shopping bag" id="openCart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="ccount">0</span></button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="big" aria-hidden="true">ETERNA</div>
+  <div class="bgart l" data-art="shoe" aria-hidden="true"></div><div class="bgart r" data-art="watch" aria-hidden="true"></div>
+  <div class="hero-copy">
+   <div>
+    <h1>Timeless style. Eternal impression.</h1>
+    <p>Watches, shoes, clothing, bags and accessories made to be worn for decades, not seasons.</p>
+   </div>
+   <div class="hero-btns"><a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#categories">Explore collection</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap" id="categories">
+ <div class="cats">
+  <a class="cat" href="#shop" data-f="Watches"><i style="background:linear-gradient(160deg,#8a7a5e,#2b2a26)"></i><div><b>Watches</b><span>Shop watches</span></div></a>
+  <a class="cat" href="#shop" data-f="Shoes"><i style="background:linear-gradient(160deg,#7a5b46,#261914)"></i><div><b>Shoes</b><span>Shop shoes</span></div></a>
+  <a class="cat" href="#shop" data-f="Clothing"><i style="background:linear-gradient(160deg,#9a9185,#3a3834)"></i><div><b>Clothing</b><span>Shop clothing</span></div></a>
+  <a class="cat" href="#shop" data-f="Bags"><i style="background:linear-gradient(160deg,#5b4032,#1d120d)"></i><div><b>Bags</b><span>Shop bags</span></div></a>
+  <a class="cat" href="#shop" data-f="Accessories"><i style="background:linear-gradient(160deg,#b8975a,#4a3a22)"></i><div><b>Accessories</b><span>Shop accessories</span></div></a>
+ </div>
+ <div class="trust">
+  <div><b>Fast delivery</b>Tracked and insured</div><div><b>Easy returns</b>Within 14 days</div>
+  <div><b>Premium materials</b>Built to last</div><div><b>Pay by UPI</b>Any UPI app, secure</div>
+ </div>
+</section>
+
+<section class="sec dark" id="shop">
+ <div class="bgart d" data-art="shoe" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="head">
+   <h2>The ETERNA edit</h2>
+   <div class="tabs" id="tabs" role="group" aria-label="Filter products"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="sec wrap">
+ <div class="story">
+  <div>
+   <h2>More than accessories</h2>
+   <p>ETERNA began with a simple rule: buy less, wear it longer. Each piece is chosen for its materials, its proportions and the way it ages, so it looks better in ten years than it does today.</p>
+   <a class="btn" href="#about">Our story</a>
+   <div class="stats"><div><b>1,000+</b>Happy customers</div><div><b>14 days</b>Easy returns</div><div><b>1 year</b>Warranty</div></div>
+  </div>
+  <div class="collage" id="about" role="img" aria-label="Brand imagery placeholders">
+   <div style="background:linear-gradient(160deg,#8b7a68,#3a2d25)">Lifestyle photo</div>
+   <div style="background:linear-gradient(160deg,#c9bfb0,#8f8577)">Detail</div>
+   <div style="background:linear-gradient(160deg,#b8975a,#5a4526)">Material</div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="promo">
+  <div><h2>The winter edit. Up to 25% off.</h2><p>Use code <code>ETERNA10</code> for an extra 10% on your first order.</p></div>
+  <a class="btn gold" href="#shop">Shop the offer</a>
+ </div>
+</section>
+
+<section class="sec wrap">
+ <div class="head"><h2>Worn and loved</h2></div>
+ <div class="reviews">
+  <div class="rev"><div class="st">★★★★★</div><p>The watch feels far more expensive than it is. The finishing is exceptional.</p><span>Aarav M., Mumbai</span></div>
+  <div class="rev"><div class="st">★★★★★</div><p>Beautiful packaging, quick delivery, and the leather bag is exactly as shown.</p><span>Neha K., Pune</span></div>
+  <div class="rev"><div class="st">★★★★★</div><p>Easy exchange when my size was off. I will be back for the loafers.</p><span>Rohan S., Kolhapur</span></div>
+ </div>
+</section>
+
+<section class="news">
+ <h2>Join the ETERNA circle</h2>
+ <p style="margin-top:10px">New arrivals and private offers, once a month.</p>
+ <form id="nl" novalidate>
+  <input type="email" id="nlEmail" placeholder="Your email address" aria-label="Email address" required>
+  <button class="btn" type="submit">Subscribe</button>
+ </form>
+ <div class="msg" id="nlMsg" role="status"></div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fcols">
+   <div><div class="logo" style="color:var(--gold)">ETERNA</div><p style="margin-top:14px;max-width:26em;font-size:14px">Timeless style. Eternal impression.</p></div>
+   <div><h4>Company</h4><ul><li><a href="#about">About ETERNA</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQs</a></li></ul></div>
+   <div><h4>Policies</h4><ul><li><a href="#">Shipping policy</a></li><li><a href="#">Return policy</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Terms and conditions</a></li></ul></div>
+   <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">Pinterest</a></li></ul></div>
+  </div>
+  <div class="copy"><span>© 2026 ETERNA. All rights reserved.</span><span>Pay securely by UPI</span></div>
+ </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" aria-label="Shopping bag">
+ <div class="dh"><h3>Your bag</h3><button id="closeCart" aria-label="Close bag">✕</button></div>
+ <div class="items" id="items"></div>
+ <div class="df" id="df"></div>
+</aside>
+
+<div class="adm" id="adm" hidden><div class="admbox"><div class="dh"><h3>Owner panel</h3><button id="admClose" aria-label="Close owner panel">✕</button></div><div id="admBody"></div></div></div>
+<div class="adm" id="co" hidden><div class="admbox"><div class="dh"><h3>Checkout</h3><button id="coClose" aria-label="Close checkout">✕</button></div><div id="coBody"></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ---------- STORE SETTINGS: EDIT THESE 3 LINES ---------- */
+const CONFIG={upiId:"yourname@upi",payee:"ETERNA",whatsapp:"919999999999"};
+/* ---------- PRODUCT DATA ----------
+   Replace `img` with a photo URL (e.g. "images/lume.jpg") to show your own picture.
+   In the full build these come from the database via the Admin Dashboard. */
+const PRODUCTS=[
+ {id:1,name:"Meridian Chronograph",cat:"Watches",price:18900,was:22500,tag:"Best seller",img:"",bg:"#e4dccf,#b9ab96"},
+ {id:2,name:"Aurelle Leather Tote",cat:"Bags",price:12900,tag:"New",img:"",bg:"#6b4a38,#261914"},
+ {id:3,name:"Oxford Derby",cat:"Shoes",price:9800,tag:"Best seller",img:"",bg:"#e4dccf,#b9ab96"},
+ {id:4,name:"Wool Overcoat",cat:"Clothing",price:15900,was:19900,tag:"Trending",img:"",bg:"#6e6a63,#262522"},
+ {id:5,name:"Gold Link Bracelet",cat:"Accessories",price:6400,tag:"New",img:"",bg:"#b8975a,#4a3a22"},
+ {id:6,name:"Slim Dress Watch",cat:"Watches",price:14500,tag:"Trending",img:"",bg:"#e4dccf,#b9ab96"},
+ {id:7,name:"Cashmere Scarf",cat:"Accessories",price:4200,tag:"New",img:"",bg:"#c9bfb0,#8f8577"},
+ {id:8,name:"Suede Loafer",cat:"Shoes",price:8600,was:10200,tag:"Best seller",img:"",bg:"#e4dccf,#b9ab96"}
+];
+const $=s=>document.querySelector(s);
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const pic=p=>(p.imgs&&p.imgs[0])||p.img;
+let cart=load("eterna_cart",{}), wish=load("eterna_wish",[]), filter="All";
+let products=load("eterna_products",null)||PRODUCTS;
+
+function renderTabs(){
+ const names=["All",...new Set(products.map(p=>p.cat))];
+ $("#tabs").innerHTML=names.map(n=>`<button aria-pressed="${n===filter}" data-n="${n}">${n}</button>`).join("");
+}
+function renderGrid(){
+ const list=products.filter(p=>p.on!==false&&(filter==="All"||p.cat===filter));
+ $("#grid").innerHTML=list.map(p=>`
+  <article class="card">
+   <div class="pimg" style="background:linear-gradient(160deg,${p.bg})">
+    ${pic(p)?`<img src="${pic(p)}" alt="${esc(p.name)}" loading="lazy">`:art(p.cat)||`<span>Product photo</span>`}
+    ${p.tag?`<span class="tag">${p.tag}</span>`:""}
+    <button class="wish" data-w="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Add ${p.name} to wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button>
+   </div>
+   <h3>${esc(p.name)}</h3>
+   <div class="price">${inr(p.price)}${p.was?`<s>${inr(p.was)}</s>`:""}</div>
+   <button class="add" data-a="${p.id}" ${p.stock===0?"disabled":""}>${p.stock===0?"Sold out":"Add to bag"}</button>
+  </article>`).join("");
+}
+function renderCart(){
+ const ids=Object.keys(cart).filter(id=>products.some(p=>p.id==id));
+ const count=ids.reduce((s,id)=>s+cart[id],0);
+ $("#ccount").textContent=count; $("#wcount").textContent=wish.length;
+ if(!ids.length){
+  $("#items").innerHTML=`<div class="empty"><h4>Your bag is empty</h4><p>Add a piece you love and it will wait here.</p></div>`;
+  $("#df").innerHTML=""; return;
+ }
+ let sub=0,disc=0;
+ $("#items").innerHTML=ids.map(id=>{
+  const p=products.find(x=>x.id==id),q=cart[id];
+  sub+=(p.was||p.price)*q; disc+=((p.was||p.price)-p.price)*q;
+  return `<div class="item"><i style="background:linear-gradient(160deg,${p.bg})"></i>
+   <div><b>${esc(p.name)}</b><br><small>${inr(p.price)}</small><br>
+   <span class="qty"><button data-q="${id}" data-d="-1" aria-label="Decrease">−</button>${q}<button data-q="${id}" data-d="1" aria-label="Increase">+</button></span></div>
+   <button data-r="${id}" aria-label="Remove ${p.name}" style="font-size:12px;text-decoration:underline">Remove</button></div>`}).join("");
+ const net=sub-disc, ship=net>=4999?0:299;
+ $("#df").innerHTML=`<div class="row"><span>Subtotal</span><span>${inr(sub)}</span></div>
+  <div class="row"><span>Discount</span><span>−${inr(disc)}</span></div>
+  <div class="row"><span>Shipping</span><span>${ship?inr(ship):"Free"}</span></div>
+  <div class="row tot"><span>Total</span><span>${inr(net+ship)}</span></div>
+  <button class="btn" id="checkout">Checkout</button>
+  <div class="note" id="note" role="status"></div>`;
+}
+function openCart(o){document.body.classList.toggle("cart-open",o)}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,a[data-f]"); if(!t) return;
+ if(t.dataset.n){filter=t.dataset.n;renderTabs();renderGrid()}
+ if(t.dataset.f){filter=t.dataset.f;renderTabs();renderGrid()}
+ if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;save("eterna_cart",cart);renderCart();openCart(true)}
+ if(t.dataset.w){const id=+t.dataset.w;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save("eterna_wish",wish);renderGrid();renderCart()}
+ if(t.dataset.q){const id=t.dataset.q;cart[id]+=+t.dataset.d;if(cart[id]<1)delete cart[id];save("eterna_cart",cart);renderCart()}
+ if(t.dataset.r){delete cart[t.dataset.r];save("eterna_cart",cart);renderCart()}
+ if(t.id==="checkout")openCheckout();
+});
+$("#openCart").onclick=()=>openCart(true);
+$("#closeCart").onclick=$("#shade").onclick=()=>openCart(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
+$("#nl").addEventListener("submit",e=>{
+ e.preventDefault();
+ const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#nlEmail").value.trim());
+ $("#nlMsg").textContent=ok?"Thank you. You are on the list.":"Enter a valid email address, for example name@example.com.";
+ if(ok)e.target.reset();
+});
+
+/* ---------- ILLUSTRATED PRODUCT ART ---------- */
+const tick=()=>{let s="";for(let i=0;i<12;i++){const a=i*Math.PI/6,l=i%3?4:8,r=50;s+=`<line x1="${100+r*Math.sin(a)}" y1="${150-r*Math.cos(a)}" x2="${100+(r-l)*Math.sin(a)}" y2="${150-(r-l)*Math.cos(a)}" stroke="#F5F2EC" stroke-width="${i%3?1.5:3}"/>`}return s};
+const watchSVG=()=>`<svg viewBox="0 0 200 300" role="img" aria-label="Gold chronograph watch"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBD39B"/><stop offset=".5" stop-color="#B8975A"/><stop offset="1" stop-color="#6e5628"/></linearGradient></defs><rect x="62" y="0" width="76" height="92" rx="14" fill="#4a352a"/><rect x="62" y="208" width="76" height="92" rx="14" fill="#4a352a"/><path d="M72 8v76M128 8v76M72 216v76M128 216v76" stroke="#B8975A" stroke-dasharray="3 4" fill="none"/><rect x="162" y="140" width="12" height="20" rx="3" fill="url(#gw)"/><circle cx="100" cy="150" r="68" fill="url(#gw)"/><circle cx="100" cy="150" r="59" fill="#171717"/><circle cx="100" cy="150" r="55" fill="#221a16"/>${tick()}<circle cx="78" cy="152" r="10" fill="none" stroke="#B8975A"/><circle cx="122" cy="152" r="10" fill="none" stroke="#B8975A"/><path d="M100 150L82 128" stroke="#F5F2EC" stroke-width="3.5" stroke-linecap="round"/><path d="M100 150L128 112" stroke="#F5F2EC" stroke-width="2.5" stroke-linecap="round"/><circle cx="100" cy="150" r="4" fill="#B8975A"/></svg>`;
+const shoeSVG=()=>`<svg class="shoe" viewBox="0 0 300 150" role="img" aria-label="Leather derby shoe"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4430"/><stop offset="1" stop-color="#2a1a11"/></linearGradient></defs><path d="M14 122H288Q292 138 270 142H36Q16 142 14 122Z" fill="#171717"/><path d="M22 122C16 84 20 52 42 44C66 38 92 50 116 54L150 60C204 64 256 86 284 116L286 122Z" fill="url(#gs)"/><path d="M196 70C236 80 266 98 284 116" stroke="#B8975A" stroke-width="1.5" fill="none" opacity=".8"/><path d="M112 50l34 10M122 44l34 10M132 40l34 10" stroke="#E6CC93" stroke-width="3" stroke-linecap="round"/><path d="M30 100C28 80 32 62 46 54" stroke="#9a6a4a" stroke-width="2" fill="none" opacity=".6"/><path d="M14 122H288" stroke="#B8975A" stroke-width="2"/></svg>`;
+const art=c=>c==="Watches"?watchSVG():c==="Shoes"?shoeSVG():"";
+document.querySelectorAll("[data-art]").forEach(e=>e.innerHTML=e.dataset.art==="shoe"?shoeSVG():watchSVG());
+
+/* ---------- OWNER PANEL (open index.html#admin) ---------- */
+const admEl=$("#adm"),admBody=$("#admBody");
+let adminOK=false,editing=null,draftImgs=[];
+async function hash(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("eterna:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const c of s)h=(h*33)^c.charCodeAt(0);return"x"+h}}
+function shrink(f){return new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL("image/jpeg",.82))};i.onerror=()=>r(null);i.src=u})}
+function persist(next){try{localStorage.setItem("eterna_products",JSON.stringify(next))}catch(x){return false}products=next;renderTabs();renderGrid();renderCart();return true}
+function showThumbs(){$("#thumbs").innerHTML=draftImgs.map(s=>`<img src="${s}" alt="">`).join("")}
+function renderAdmin(){
+ const pin=load("eterna_pin",null);
+ if(!adminOK){
+  admBody.innerHTML=`<form class="af" id="pinF"><p>${pin?"Enter your owner PIN.":"First visit: choose an owner PIN (at least 6 digits)."}</p><input id="pin" type="password" inputmode="numeric" aria-label="Owner PIN" required><button class="btn">${pin?"Unlock":"Set PIN"}</button><div class="err" id="pinM" role="alert"></div></form>`;
+  $("#pinF").onsubmit=async ev=>{ev.preventDefault();const v=$("#pin").value,h=await hash(v);
+   if(!pin){if(v.length<6){$("#pinM").textContent="Use at least 6 digits.";return}save("eterna_pin",h);adminOK=true;renderAdmin()}
+   else if(h===pin){adminOK=true;renderAdmin()}else $("#pinM").textContent="Wrong PIN."};
+  return}
+ const e=products.find(p=>p.id===editing)||{},cats=["Watches","Shoes","Clothing","Bags","Accessories"];
+ admBody.innerHTML=`<div class="warn">Products you add here are saved in this browser only, so customers cannot see them yet. They appear for everyone once the store runs on the database version. Use “Download product list” as a backup.</div>
+ <form class="af" id="pf"><h4>${editing?"Edit product":"Add product"}</h4>
+  <label>Product name<input id="fN" required value="${esc(e.name||"")}"></label>
+  <div class="two"><label>Category<select id="fC">${cats.map(c=>`<option ${c===e.cat?"selected":""}>${c}</option>`).join("")}</select></label>
+  <label>Label<select id="fT">${["","New","Best seller","Trending"].map(c=>`<option value="${c}" ${c===(e.tag||"")?"selected":""}>${c||"None"}</option>`).join("")}</select></label></div>
+  <div class="two"><label>Regular price (₹)<input id="fP" type="number" min="1" required value="${e.was||e.price||""}"></label>
+  <label>Sale price (₹, optional)<input id="fS" type="number" min="1" value="${e.was?e.price:""}"></label></div>
+  <div class="two"><label>Stock quantity<input id="fK" type="number" min="0" required value="${e.stock??10}"></label>
+  <label>SKU (optional)<input id="fU" value="${esc(e.sku||"")}"></label></div>
+  <label>Description<textarea id="fD" rows="3">${esc(e.desc||"")}</textarea></label>
+  <label>Photos (up to 6, the first is the cover)<input id="fI" type="file" accept="image/*" multiple></label>
+  <div class="thumbs" id="thumbs"></div><div class="err" id="pm" role="alert"></div>
+  <div style="display:flex;gap:10px"><button class="btn">Save product</button>${editing?`<button type="button" class="btn ghost" data-act="cancel">Cancel</button>`:""}</div></form>
+ <h4 class="af" style="margin:28px 0 6px;font-family:var(--serif);font-size:26px;font-weight:500">Your products (${products.length})</h4>
+ ${products.map(p=>`<div class="prow"><i style="${pic(p)?`background-image:url('${pic(p)}')`:`background:linear-gradient(160deg,${p.bg||"#e4dccf,#b9ab96"})`}"></i><div><b>${esc(p.name)}</b><br><small>${p.cat} · ${inr(p.price)} · ${p.stock??"-"} in stock${p.on===false?" · hidden":""}</small></div><div class="acts"><button data-act="edit" data-id="${p.id}">Edit</button><button data-act="tog" data-id="${p.id}">${p.on===false?"Show":"Hide"}</button><button data-act="del" data-id="${p.id}">Delete</button></div></div>`).join("")||`<div class="empty"><h4>No products yet</h4><p>Add your first product above.</p></div>`}
+ <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="export">Download product list</button><button class="btn ghost" data-act="lock">Lock panel</button></p>`;
+ showThumbs();
+ $("#fI").onchange=async ev=>{const out=[];for(const f of [...ev.target.files].filter(f=>f.type.startsWith("image/")).slice(0,6)){const d=await shrink(f);if(d)out.push(d)}if(out.length)draftImgs=out;showThumbs()};
+ $("#pf").onsubmit=ev=>{ev.preventDefault();const reg=+$("#fP").value,sale=+$("#fS").value||0;
+  if(sale&&sale>=reg){$("#pm").textContent="Sale price must be lower than the regular price.";return}
+  const p={id:editing||Date.now(),name:$("#fN").value.trim(),cat:$("#fC").value,tag:$("#fT").value,price:sale||reg,was:sale?reg:undefined,stock:+$("#fK").value,sku:$("#fU").value.trim(),desc:$("#fD").value.trim(),imgs:draftImgs,img:"",bg:e.bg||"#e4dccf,#b9ab96",on:e.on!==false};
+  if(!persist(editing?products.map(x=>x.id===editing?p:x):[...products,p])){$("#pm").textContent="Browser storage is full. Use fewer or smaller photos.";return}
+  editing=null;draftImgs=[];renderAdmin()}}
+admBody.addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b)return;const id=+b.dataset.id,a=b.dataset.act;
+ if(a==="edit"){editing=id;draftImgs=[...(products.find(p=>p.id===id).imgs||[])];renderAdmin();admBody.scrollIntoView()}
+ if(a==="cancel"){editing=null;draftImgs=[];renderAdmin()}
+ if(a==="tog"){persist(products.map(p=>p.id===id?{...p,on:p.on===false}:p));renderAdmin()}
+ if(a==="del"&&confirm("Delete this product?")){persist(products.filter(p=>p.id!==id));renderAdmin()}
+ if(a==="export"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(products,null,1)],{type:"application/json"}));l.download="eterna-products.json";l.click()}
+ if(a==="lock"){adminOK=false;location.hash=""}});
+function route(){if(location.hash==="#admin"){admEl.hidden=false;renderAdmin()}else admEl.hidden=true}
+addEventListener("hashchange",route);
+$("#admClose").onclick=()=>{location.hash=""};
+
+/* ---------- CHECKOUT WITH UPI ---------- */
+function totals(){let sub=0,net=0;for(const id in cart){const p=products.find(x=>x.id==id);if(!p)continue;sub+=(p.was||p.price)*cart[id];net+=p.price*cart[id]}const ship=net>=4999?0:299;return{sub,disc:sub-net,ship,total:net+ship}}
+$("#coClose").onclick=()=>{$("#co").hidden=true};
+function openCheckout(){
+ if(!Object.keys(cart).length)return;
+ openCart(false);$("#co").hidden=false;const t=totals();
+ $("#coBody").innerHTML=`<form class="af" id="cf" novalidate><h4>Delivery details</h4>
+  <div class="two"><label>Full name<input name="name" autocomplete="name"></label><label>Phone number<input name="phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile"></label></div>
+  <label>Email address<input name="email" type="email" autocomplete="email"></label>
+  <div class="two"><label>House / flat number<input name="house"></label><label>Street / area<input name="street"></label></div>
+  <label>Landmark (optional)<input name="landmark"></label>
+  <div class="two"><label>City<input name="city"></label><label>State<input name="state"></label></div>
+  <div class="two"><label>PIN code<input name="pin" inputmode="numeric" maxlength="6"></label><label>Country<input name="country" value="India" readonly></label></div>
+  <p style="font-size:13px">Subtotal ${inr(t.sub)} · Discount −${inr(t.disc)} · Shipping ${t.ship?inr(t.ship):"Free"}</p>
+  <div class="err" id="cerr" role="alert"></div><button class="btn">Continue to UPI payment · ${inr(t.total)}</button></form>`;
+ $("#cf").onsubmit=ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));for(const k in f)f[k]=f[k].trim();let m="";
+  if(f.name.length<2)m="Enter your full name.";
+  else if(!/^[6-9]\d{9}$/.test(f.phone))m="Enter a valid 10-digit mobile number.";
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))m="Enter a valid email address.";
+  else if(!f.house||!f.street||!f.city||!f.state)m="Fill in house number, street, city and state.";
+  else if(!/^[1-9]\d{5}$/.test(f.pin))m="Enter a valid 6-digit PIN code.";
+  if(m){$("#cerr").textContent=m;return}payStep(f)}}
+function payStep(f){
+ const t=totals(),oid="ET"+Date.now().toString(36).toUpperCase(),ready=!/yourname/.test(CONFIG.upiId);
+ const link=`upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.payee)}&am=${t.total.toFixed(2)}&cu=INR&tn=${oid}`;
+ $("#coBody").innerHTML=`<div class="af"><h4>Pay ${inr(t.total)} by UPI</h4><p>Order ${oid}</p>
+  ${ready?`<div id="qr"></div><p style="text-align:center;font-size:13px">Scan with any UPI app, or pay to <b>${esc(CONFIG.upiId)}</b></p><a class="btn ghost" href="${link}">Open my UPI app</a>`:`<div class="warn">The store’s UPI ID is not set yet. The owner must replace the UPI ID in CONFIG at the top of the script in index.html.</div>`}
+  <label>UPI transaction ID (UTR, 12 digits). Your UPI app shows it after paying.<input id="utr" inputmode="numeric" maxlength="12"></label>
+  <div class="err" id="uerr" role="alert"></div><button class="btn" id="place" ${ready?"":"disabled"}>I have paid, place my order</button></div>`;
+ if(ready&&typeof QRCode!=="undefined")new QRCode($("#qr"),{text:link,width:180,height:180});
+ $("#place").onclick=()=>{const u=$("#utr").value.trim();if(!/^\d{12}$/.test(u)){$("#uerr").textContent="Enter the 12-digit UTR from your UPI app.";return}
+  const items=Object.keys(cart).map(id=>{const p=products.find(x=>x.id==id);return p?{name:p.name,qty:cart[id],price:p.price}:null}).filter(Boolean);
+  const o={id:oid,date:new Date().toISOString(),items,customer:f,total:t.total,utr:u,status:"Awaiting payment check"};
+  save("eterna_orders",[...load("eterna_orders",[]),o]);cart={};save("eterna_cart",cart);renderCart();done(o)}}
+function done(o){
+ const c=o.customer,msg=`New ETERNA order ${o.id}\n`+o.items.map(i=>`${i.qty} x ${i.name} (${inr(i.price)})`).join("\n")+`\nTotal: ${inr(o.total)} | UTR: ${o.utr}\nName: ${c.name}, ${c.phone}, ${c.email}\nAddress: ${c.house}, ${c.street}${c.landmark?", "+c.landmark:""}, ${c.city}, ${c.state} ${c.pin}, India`;
+ $("#coBody").innerHTML=`<div class="af"><h4>One last step, ${esc(c.name.split(" ")[0])}</h4><p>Your order <b>${o.id}</b> is saved on this device. Tap the button to send it to ETERNA on WhatsApp. That message is how we receive your order. We then check your payment against the UTR and ship.</p><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}">Send order on WhatsApp</a><button class="btn ghost" id="coDone">Back to store</button></div>`;
+ $("#coDone").onclick=()=>{$("#co").hidden=true}}
+renderTabs();renderGrid();renderCart();route();
+</script>
+</body>
+</html>
